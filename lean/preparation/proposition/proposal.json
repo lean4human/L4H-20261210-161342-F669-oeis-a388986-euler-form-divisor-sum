@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $p$ be a prime congruent to $1$ modulo $4$, let $a$ be a nonnegative integer, and let $r>1$ be an odd integer coprime to $p$.",
+      "id": "euler-domain",
+      "lean_fragment": "∀ p a r : ℕ, p.Prime → p % 4 = 1 → Odd r → 1 < r → p.Coprime r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such triple, does $N=p^{4a+1}r^2$ satisfy",
+      "id": "euler-number",
+      "lean_fragment": "let N := p ^ (4 * a + 1) * r ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$, let $U(N)$ be the sum of its positive divisors $d$ such that $\\gcd(d,N/d)=1$",
+      "id": "unitary-divisor-sum",
+      "lean_fragment": "∑ d ∈ N.divisors.filter (fun d => Nat.Coprime d (N / d)), d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $S(N)$ be the sum of its positive squarefree divisors. A positive divisor is squarefree if no square of a prime divides it.",
+      "id": "squarefree-divisor-sum",
+      "lean_fragment": "∑ d ∈ N.divisors.filter Squarefree, d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is OEIS A228058 a subsequence of OEIS A388986? Equivalently, let $p$ be a prime congruent to $1$ modulo $4$, let $a$ be a nonnegative integer, and let $r>1$ be an odd integer coprime to $p$. For every such triple, does $N=p^{4a+1}r^2$ satisfy\n\n$$U(N)+S(N)<2N\\,?$$",
+      "id": "strict-inclusion",
+      "lean_fragment": "(∑ d ∈ N.divisors.filter (fun d => Nat.Coprime d (N / d)), d) +\n      (∑ d ∈ N.divisors.filter Squarefree, d) < 2 * N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16cc1ad9e2d9027291fca05ed29408e80d07e609",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the entire A228058 inclusion as a universal strict inequality with explicit filters over positive divisors.",
+      "credit": "Antti Karttunen posed the question in OEIS A388986 on 5 October 2025. The Trureturing contributors later proved the full inclusion in the fixed euler_form_lt declaration.",
+      "motivation": "The Euler form describes candidates for odd perfect numbers. The question asks whether this form alone guarantees a strict bound on the sum of two divisor sums.",
+      "statement": "Is OEIS A228058 a subsequence of OEIS A388986? Equivalently, let $p$ be a prime congruent to $1$ modulo $4$, let $a$ be a nonnegative integer, and let $r>1$ be an odd integer coprime to $p$. For every such triple, does $N=p^{4a+1}r^2$ satisfy\n\n$$U(N)+S(N)<2N\\,?$$",
+      "title": "The Euler-form divisor-sum question for OEIS A388986"
+    },
+    "zh": {
+      "contribution": "冻结目标把 A228058 的完整包含问题写成全称不等式，并用正约数的有限筛选分别定义酉约数和与无平方因子约数和。",
+      "credit": "Antti Karttunen 于 2025 年 10 月 5 日在 OEIS A388986 提出该包含问题。Trureturing 贡献者随后在固定的 euler_form_lt 声明中给出完整形式化证明。",
+      "motivation": "欧拉形式刻画一类奇完全数候选。原题询问仅凭这种形式，是否能推出两种约数和相加后严格小于该整数的两倍。",
+      "statement": "OEIS A228058 是否为 OEIS A388986 的子数列？等价地，设 $p$ 是模 $4$ 余 $1$ 的素数，$a$ 是非负整数，$r>1$ 是与 $p$ 互素的奇整数。对每组这样的参数，$N=p^{4a+1}r^2$ 是否满足\n\n$$U(N)+S(N)<2N\\,?$$",
+      "title": "OEIS A388986 的欧拉型整数约数和问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161342-F669-oeis-a388986-euler-form-divisor-sum",
+  "review_scope": {
+    "boundary_cases": "The index a can be zero. The guards exclude r = 0, r = 1 and even r. Equality with 2N does not pass the strict test.",
+    "correspondence": {
+      "conclusion": "For every eligible triple, the two divisor sums at N = p^(4a+1) r^2 add to strictly less than 2N. This puts every A228058 value in A388986.",
+      "correspondence": "Apply the universal inequality to a representation of each A228058 term, and use FORMULA to obtain membership. Conversely, the inclusion gives the bound at the Euler value of every admissible triple.",
+      "definitions": "The linked A228058 title describes the odd Euler-form values. A034448 sums the positive unitary divisors and A048250 sums the positive squarefree divisors of the same integer.",
+      "hypotheses": "Lean ranges over natural p, a and r. The guards require p prime of residue one modulo four and r odd, greater than one and coprime to p.",
+      "reviewer": "site-review-dY-Z0LGuF4gHY2wSDbeXVDgKskvddYoL9ryy-ubpiXo",
+      "scope": "The target is the 2025 A228058 inclusion. The two 2026 A393869 statements concern a different criterion and are outside the target.",
+      "source_statement": "A388986 COMMENTS lines 202–204 asks whether A228058 is a subsequence. FORMULA line 249 specifies its strict membership test. CROSSREFS line 319 confirms the conjectured direction."
+    },
+    "dependencies": "The target imports Mathlib.NumberTheory.ArithmeticFunction.Misc and uses its divisor, coprime and squarefree predicates. The separate reference proof calls the later fixed Trureturing theorem.",
+    "domains": "All quantified variables are natural. The guards give positive N and its divisor finset contains precisely the positive divisors of N.",
+    "nonvacuity": "The admissible archived triple (5, 0, 3) gives N = 45. The archive records the divisor sums as 60 and 24 on that argument.",
+    "preparer": "site-publication-16cc1ad9e2d9027291fca05ed29408e80d07e609",
+    "reviewer": "site-review-dY-Z0LGuF4gHY2wSDbeXVDgKskvddYoL9ryy-ubpiXo",
+    "source_sha256": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6",
+    "target_digest": "6ee6d8de27a8d5e11f22193a4c66d7ea84315c264110d10316bcc431bfa3f56f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "A388986, COMMENTS, “Question: Is A228058 a subsequence?” The next line continues the comment and credits Antti Karttunen on 5 October 2025. FORMULA gives the strict bound defining A388986. The A228058 link gives the Euler-form domain.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen posed the inclusion in A388986. The Trureturing contributors prove it for every admissible triple in D5.S3.Arith.EulerFormDivisorSum.euler_form_lt.",
+    "revision": "16cc1ad9e2d9027291fca05ed29408e80d07e609",
+    "sha256": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6"
+  },
+  "source_digest": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6",
+  "sources": {
+    "README.md": {
+      "sha256": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Misc\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ p a r : ℕ, p.Prime → p % 4 = 1 → Odd r → 1 < r → p.Coprime r →\n    let N := p ^ (4 * a + 1) * r ^ 2\n    (∑ d ∈ N.divisors.filter (fun d => Nat.Coprime d (N / d)), d) +\n      (∑ d ∈ N.divisors.filter Squarefree, d) < 2 * N\n",
+    "state": "preparing",
+    "target_digest": "6ee6d8de27a8d5e11f22193a4c66d7ea84315c264110d10316bcc431bfa3f56f"
+  },
+  "target_id": "proposition"
+}

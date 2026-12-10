@@ -24,6 +24,30 @@
           "value": "这个问题考察奇完全数候选的欧拉形式是否足以保证两种约数和相加后严格小于该整数的两倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The index a can be zero. The guards exclude r = 0, r = 1 and even r. Equality with 2N does not pass the strict test.",
+        "correspondence": {
+          "conclusion": "For every eligible triple, the two divisor sums at N = p^(4a+1) r^2 add to strictly less than 2N. This puts every A228058 value in A388986.",
+          "correspondence": "Apply the universal inequality to a representation of each A228058 term, and use FORMULA to obtain membership. Conversely, the inclusion gives the bound at the Euler value of every admissible triple.",
+          "definitions": "The linked A228058 title describes the odd Euler-form values. A034448 sums the positive unitary divisors and A048250 sums the positive squarefree divisors of the same integer.",
+          "hypotheses": "Lean ranges over natural p, a and r. The guards require p prime of residue one modulo four and r odd, greater than one and coprime to p.",
+          "reviewer": "site-review-dY-Z0LGuF4gHY2wSDbeXVDgKskvddYoL9ryy-ubpiXo",
+          "scope": "The target is the 2025 A228058 inclusion. The two 2026 A393869 statements concern a different criterion and are outside the target.",
+          "source_statement": "A388986 COMMENTS lines 202–204 asks whether A228058 is a subsequence. FORMULA line 249 specifies its strict membership test. CROSSREFS line 319 confirms the conjectured direction."
+        },
+        "dependencies": "The target imports Mathlib.NumberTheory.ArithmeticFunction.Misc and uses its divisor, coprime and squarefree predicates. The separate reference proof calls the later fixed Trureturing theorem.",
+        "domains": "All quantified variables are natural. The guards give positive N and its divisor finset contains precisely the positive divisors of N.",
+        "evidence": {
+          "audit_sha256": "44556efc616662bf739730680e9a1feeb881d4da1abe6fbf3435978fb29ddb98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d615128b80c89fddf08ee106c4671d2f0c70308a51b756867dbad0197f0a1ce"
+        },
+        "nonvacuity": "The admissible archived triple (5, 0, 3) gives N = 45. The archive records the divisor sums as 60 and 24 on that argument.",
+        "preparer": "site-publication-16cc1ad9e2d9027291fca05ed29408e80d07e609",
+        "reviewer": "site-review-dY-Z0LGuF4gHY2wSDbeXVDgKskvddYoL9ryy-ubpiXo",
+        "source_sha256": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6",
+        "target_digest": "6ee6d8de27a8d5e11f22193a4c66d7ea84315c264110d10316bcc431bfa3f56f"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "16cc1ad9e2d9027291fca05ed29408e80d07e609",
         "sha256": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ee6d8de27a8d5e11f22193a4c66d7ea84315c264110d10316bcc431bfa3f56f"
     }
   }

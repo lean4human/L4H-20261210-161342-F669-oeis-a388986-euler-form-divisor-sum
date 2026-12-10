@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index a may be zero. The inequality 1 < r excludes both zero and one, and Odd excludes even values of r.",
+      "clause": "euler-domain",
+      "conclusion": "Every admissible triple yields a positive odd argument at which the strict inequality is required.",
+      "definitions": "Nat.Prime encodes primality, remainder one modulo four the congruence, Odd the parity, and Nat.Coprime the condition gcd(p,r) = 1.",
+      "dependencies": "A388986 COMMENTS lines 202 and 204 carry the A228058 linked title. Archive lines 15–19 state the same guards and the natural exponent index.",
+      "hypotheses": "The guards require p prime of residue one modulo four and r odd, greater than one and coprime to p. The natural type of a is exactly the nonnegative exponent index.",
+      "nonvacuity": "The archive records p = 5, a = 0, r = 3 as an admissible triple, yielding the positive argument 45.",
+      "quantifiers": "The universal natural triple ranges over every representation of an A228058 term subject to the displayed guards.",
+      "scope_and_credit": "The domain is the Euler-form class of A228058. This sequence question imposes no perfectness condition on its arguments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 0 the distinguished prime has exponent one. The square factor is still odd and nontrivial under the guards on r.",
+      "clause": "euler-number",
+      "conclusion": "The same N is passed to both positive-divisor sums and used on the right side of the comparison.",
+      "definitions": "Lean raises p to the entire exponent 4 * a + 1 and multiplies by r squared. The linked title writes this exponent as 1 + 4k.",
+      "dependencies": "A388986 COMMENTS lines 202 and 204 give the Euler form in the linked A228058 title. Archive lines 15–19 explicitly write it.",
+      "hypotheses": "The index a is natural, so the exponent is positive. Primality of p and the bound on r ensure the product is positive.",
+      "nonvacuity": "The archive supplies the triple (5, 0, 3), at which the construction gives the concrete A228058 argument 45.",
+      "quantifiers": "For each admissible natural triple the local let assigns one argument N. The resulting property depends only on that integer value.",
+      "scope_and_credit": "This binding gives a natural-number value for each representation of an A228058 term and does not change the scope of the sequence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisors 1 and N both qualify because each is coprime to its complementary divisor. The source uses all positive divisors.",
+      "clause": "unitary-divisor-sum",
+      "conclusion": "The filtered sum is U(N) in the manuscript and the A034448(N) summand in the source membership test.",
+      "definitions": "Nat.Coprime d (N / d) asserts gcd one. Natural division equals the exact complementary quotient whenever d is a positive divisor of N.",
+      "dependencies": "A388986 FORMULA line 249 identifies A034448 and gives the gcd description in the link title. The fixed Lean definition is at lines 30–32.",
+      "hypotheses": "The Euler-form guards make N positive. The divisor finset supplies positive d dividing N, so the quotient is defined and exact.",
+      "nonvacuity": "For the admissible N = 45, the divisors 1 and 45 give concrete members of this unitary filter.",
+      "quantifiers": "For each admissible N the finite sum ranges over every positive divisor d of N satisfying its coprimality filter.",
+      "scope_and_credit": "A034448 supplies the unitary sum. It is one of the two summands in the question posed by Karttunen and the later formal result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor 1 is squarefree and contributes. Divisors with a repeated prime factor are excluded, even when N has such divisors.",
+      "clause": "squarefree-divisor-sum",
+      "conclusion": "The resulting value is S(N) in the manuscript and A048250(N) in the source membership test.",
+      "definitions": "Squarefree on a positive natural divisor excludes divisibility by a prime square. This is precisely the definition in the manuscript.",
+      "dependencies": "A388986 FORMULA line 249 cites A048250 and labels it the sum of squarefree divisors. The fixed Lean definition is at lines 34–35.",
+      "hypotheses": "Positivity of N gives the intended positive divisor finset. The predicate is evaluated on each divisor d itself.",
+      "nonvacuity": "At the admissible N = 45, divisors 1 and 3 pass the squarefree predicate. The divisor 9 is excluded.",
+      "quantifiers": "At each admissible N the sum ranges over all positive divisors d and includes every d passing the squarefree filter.",
+      "scope_and_credit": "A048250 supplies the squarefree divisor sum. The question tests the sum of that value and the unitary divisor sum on A228058.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An admissible equality would fail the strict comparison. The excluded case r = 1 lies outside A228058 even when all other conditions hold.",
+      "clause": "strict-inclusion",
+      "conclusion": "The affirmative inclusion is the frozen proposition. Its conclusion uses strict less-than, so equality or a larger sum on an eligible input would disprove it.",
+      "definitions": "The two Lean filters expand A034448(N) and A048250(N). FORMULA tests the sum of those two values against 2N.",
+      "dependencies": "A388986 COMMENTS lines 202–204 asks for the inclusion and FORMULA line 249 supplies the strict membership test. The fixed euler_form_lt declaration covers it.",
+      "hypotheses": "The strict comparison is under the full Euler-form hypotheses and imposes no finite cutoff or perfectness assumption on N.",
+      "nonvacuity": "The archive records N = 45 with unitary sum 60 and squarefree sum 24, giving a concrete admissible strict comparison with 90.",
+      "quantifiers": "The inequality must hold for every admissible triple, which is equivalent to every term of A228058 belonging to A388986.",
+      "scope_and_credit": "Antti Karttunen posed this inclusion in 2025. Trureturing formalized a complete affirmative answer. The two A393869 claims have separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d615128b80c89fddf08ee106c4671d2f0c70308a51b756867dbad0197f0a1ce",
+  "repository": "lean4human/L4H-20261210-161342-F669-oeis-a388986-euler-form-divisor-sum",
+  "reviewer_operation": "site-review-dY-Z0LGuF4gHY2wSDbeXVDgKskvddYoL9ryy-ubpiXo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The COMMENTS question and the A228058 link fix the full Euler-form domain. The FORMULA line and its A034448 and A048250 links fix both divisor sums and the strict membership test. The five clause pairs account for the universal guards, the Euler-form value, both filters and the strict comparison. The A393869 equality and forward inclusion in later COMMENTS are distinct statements.",
+  "source_digest": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6",
+  "target_id": "proposition"
+}
