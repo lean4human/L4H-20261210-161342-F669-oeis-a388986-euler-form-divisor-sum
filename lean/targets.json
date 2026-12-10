@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161342-F669-oeis-a388986-euler-form-divisor-sum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is OEIS A228058 a subsequence of OEIS A388986? Equivalently, let $p$ be a prime congruent to $1$ modulo $4$, let $a$ be a nonnegative integer, and let $r>1$ be an odd integer coprime to $p$. For every such triple, does $N=p^{4a+1}r^2$ satisfy\n\n$$U(N)+S(N)<2N\\,?$$",
+          "title": "The Euler-form divisor-sum question for OEIS A388986",
+          "value": "The question asks whether Euler’s form for odd perfect number candidates forces a strict bound for the two divisor sums combined."
+        },
+        "zh": {
+          "statement": "OEIS A228058 是否为 OEIS A388986 的子数列？等价地，设 $p$ 是模 $4$ 余 $1$ 的素数，$a$ 是非负整数，$r>1$ 是与 $p$ 互素的奇整数。对每组这样的参数，$N=p^{4a+1}r^2$ 是否满足\n\n$$U(N)+S(N)<2N\\,?$$",
+          "title": "OEIS A388986 的欧拉型整数约数和问题",
+          "value": "这个问题考察奇完全数候选的欧拉形式是否足以保证两种约数和相加后严格小于该整数的两倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "A388986, COMMENTS, “Question: Is A228058 a subsequence?” The next line continues the comment and credits Antti Karttunen on 5 October 2025. FORMULA gives the strict bound defining A388986. The A228058 link gives the Euler-form domain.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen posed the inclusion in A388986. The Trureturing contributors prove it for every admissible triple in D5.S3.Arith.EulerFormDivisorSum.euler_form_lt.",
+        "revision": "16cc1ad9e2d9027291fca05ed29408e80d07e609",
+        "sha256": "81be89b513f2094555c7bed2e4d3d02d95fb0b8d42de2bdf29da861602e258a6"
+      },
+      "state": "preparing",
+      "target_digest": "6ee6d8de27a8d5e11f22193a4c66d7ea84315c264110d10316bcc431bfa3f56f"
+    }
+  }
 }
